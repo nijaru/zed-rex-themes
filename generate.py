@@ -97,8 +97,9 @@ def build_theme(rex: dict) -> dict:
     ansi = src["ansi"]  # sRGB hex, 0-15
     purple = ansi[5]
 
-    # Minimal mapping: syntax stays mostly text-colored so the theme's UI and
-    # accent dominate; only keywords, strings, numbers, and comments get hue.
+    # Balanced mapping: keywords, strings, numbers, functions, and types get
+    # hue; tags, properties, and variables stay text-colored so the theme's
+    # UI and accent still dominate.
     syntax = {
         "attribute": {"color": text},
         "boolean": {"color": ansi[3]},
@@ -106,18 +107,18 @@ def build_theme(rex: dict) -> dict:
         "comment.doc": {"color": text_tertiary},
         "constant": {"color": ansi[3]},
         "constant.builtin": {"color": ansi[3]},
-        "constructor": {"color": text},
+        "constructor": {"color": ansi[4]},
         "embedded": {"color": text_secondary},
-        "function": {"color": text},
-        "function.builtin": {"color": text},
-        "function.call": {"color": text},
-        "function.macro": {"color": text},
+        "function": {"color": ansi[4]},
+        "function.builtin": {"color": ansi[6]},
+        "function.call": {"color": ansi[4]},
+        "function.macro": {"color": purple},
         "keyword": {"color": purple},
         "keyword.coroutine": {"color": purple},
-        "label": {"color": text},
+        "label": {"color": text_secondary},
         "link_text": {"color": accent},
         "link_uri": {"color": accent},
-        "namespace": {"color": text},
+        "namespace": {"color": ansi[6]},
         "number": {"color": ansi[3]},
         "operator": {"color": text_secondary},
         "preproc": {"color": purple},
@@ -127,13 +128,13 @@ def build_theme(rex: dict) -> dict:
         "punctuation.delimiter": {"color": text_tertiary},
         "punctuation.special": {"color": text_secondary},
         "string": {"color": ansi[2]},
-        "string.escape": {"color": text_secondary},
+        "string.escape": {"color": ansi[6]},
         "string.regex": {"color": ansi[2]},
         "string.special": {"color": ansi[2]},
-        "symbol": {"color": text},
+        "symbol": {"color": text_secondary},
         "tag": {"color": text},
-        "type": {"color": text},
-        "type.builtin": {"color": text},
+        "type": {"color": ansi[6]},
+        "type.builtin": {"color": ansi[6]},
         "variable": {"color": text},
         "variable.builtin": {"color": text},
         "variable.member": {"color": text},
