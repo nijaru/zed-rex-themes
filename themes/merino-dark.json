@@ -136,19 +136,19 @@
             "color": "#d29922"
           },
           "constructor": {
-            "color": "#58a6ff"
+            "color": "#79c0ff"
           },
           "embedded": {
             "color": "#82878c"
           },
           "function": {
-            "color": "#58a6ff"
+            "color": "#79c0ff"
           },
           "function.builtin": {
             "color": "#39c5cf"
           },
           "function.call": {
-            "color": "#58a6ff"
+            "color": "#79c0ff"
           },
           "function.macro": {
             "color": "#bc8cff"

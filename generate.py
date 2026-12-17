@@ -65,6 +65,9 @@ SYNTAX_DEFAULT = {"keyword": 5, "string": 2, "number": 3, "function": 4, "type":
 SYNTAX_OVERRIDES = {
     # Cobalt Foundry: bright cyan keeps types distinct from the blue functions.
     "cobalt-foundry": {"type": 14},
+    # Merino Dark: bright blue functions pull away from the teal types
+    # (regular blue sits too close to them).
+    "merino-dark": {"function": 12},
 }
 
 
