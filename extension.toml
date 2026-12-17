@@ -1,0 +1,63 @@
+id = "rex-themes"
+name = "Rex Themes"
+version = "0.0.1"
+schema_version = 1
+description = "The 41 color themes from the Rex terminal app (27 dark, 14 light), converted for Zed."
+repository = "https://github.com/nijaru/zed-rex-themes"
+authors = ["nijaru <nijaru7@gmail.com>"]
+themes = [
+    "themes/abyssal-trench.json",
+    "themes/alpine-milk.json",
+    "themes/basalt-shore.json",
+    "themes/buttercream-diner.json",
+    "themes/cathode-amber.json",
+    "themes/charcoal-atelier.json",
+    "themes/cinder-peak.json",
+    "themes/coastal-linen.json",
+    "themes/cobalt-foundry.json",
+    "themes/ember-hollow.json",
+    "themes/glacier-mint.json",
+    "themes/heliotrope-haze.json",
+    "themes/ink-meridian.json",
+    "themes/ivory-gallery.json",
+    "themes/juniper-smoke.json",
+    "themes/lavender-postcard.json",
+    "themes/merino-dark.json",
+    "themes/merino-light.json",
+    "themes/midnight-tundra.json",
+    "themes/misty-forest.json",
+    "themes/moss-cathedral.json",
+    "themes/neon-arcade.json",
+    "themes/newsprint-fog.json",
+    "themes/nocturne-rose.json",
+    "themes/orchard-breeze.json",
+    "themes/oxblood-library.json",
+    "themes/peach-veranda.json",
+    "themes/petrol-lagoon.json",
+    "themes/phosphor-archive.json",
+    "themes/polar-aurora.json",
+    "themes/porcelain-morning.json",
+    "themes/roasted-umber.json",
+    "themes/saffron-nightfall.json",
+    "themes/silver-point-dark.json",
+    "themes/silver-point-light.json",
+    "themes/sonoran-dusk.json",
+    "themes/static-noir.json",
+    "themes/sunlit-parchment.json",
+    "themes/terracotta-noon.json",
+    "themes/velvet-dusk.json",
+    "themes/whitby-bay.json",
+]
+icon_themes = []
+languages = []
+capabilities = []
+
+[lib]
+
+[grammars]
+
+[language_servers]
+
+[context_servers]
+
+[slash_commands]
