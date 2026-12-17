@@ -121,7 +121,7 @@
             "color": "#1f2328"
           },
           "boolean": {
-            "color": "#b37e0a"
+            "color": "#9a6a00"
           },
           "comment": {
             "color": "#8c8e91"
@@ -130,34 +130,34 @@
             "color": "#8c8e91"
           },
           "constant": {
-            "color": "#b37e0a"
+            "color": "#9a6a00"
           },
           "constant.builtin": {
-            "color": "#b37e0a"
+            "color": "#9a6a00"
           },
           "constructor": {
-            "color": "#388ae8"
+            "color": "#1a6fd4"
           },
           "embedded": {
             "color": "#6e7175"
           },
           "function": {
-            "color": "#388ae8"
+            "color": "#1a6fd4"
           },
           "function.builtin": {
             "color": "#1b7c8c"
           },
           "function.call": {
-            "color": "#388ae8"
+            "color": "#1a6fd4"
           },
           "function.macro": {
-            "color": "#a481cb"
+            "color": "#7d4bb5"
           },
           "keyword": {
-            "color": "#a481cb"
+            "color": "#7d4bb5"
           },
           "keyword.coroutine": {
-            "color": "#a481cb"
+            "color": "#7d4bb5"
           },
           "label": {
             "color": "#6e7175"
@@ -172,13 +172,13 @@
             "color": "#1b7c8c"
           },
           "number": {
-            "color": "#b37e0a"
+            "color": "#9a6a00"
           },
           "operator": {
             "color": "#6e7175"
           },
           "preproc": {
-            "color": "#a481cb"
+            "color": "#7d4bb5"
           },
           "property": {
             "color": "#1f2328"
@@ -196,16 +196,16 @@
             "color": "#6e7175"
           },
           "string": {
-            "color": "#2a6236"
+            "color": "#2f7d3c"
           },
           "string.escape": {
             "color": "#1b7c8c"
           },
           "string.regex": {
-            "color": "#2a6236"
+            "color": "#2f7d3c"
           },
           "string.special": {
-            "color": "#2a6236"
+            "color": "#2f7d3c"
           },
           "symbol": {
             "color": "#6e7175"
