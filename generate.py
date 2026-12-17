@@ -65,9 +65,10 @@ SYNTAX_DEFAULT = {"keyword": 5, "string": 2, "number": 3, "function": 4, "type":
 SYNTAX_OVERRIDES = {
     # Cobalt Foundry: bright cyan keeps types distinct from the blue functions.
     "cobalt-foundry": {"type": 14},
-    # Merino Dark (GitHub Dark): salmon keywords + purple functions (native),
-    # blue types instead of cyan, brighter gold numbers. Green strings kept.
-    "merino-dark": {"keyword": 1, "number": 11, "function": 13, "type": 4},
+    # Merino Dark (GitHub Dark): consensus direction rather than GitHub's
+    # native salmon/purple scheme — purple keywords, cyan numbers, blue
+    # functions (default idx 4), gold types. Green strings kept.
+    "merino-dark": {"keyword": 13, "number": 14, "type": 11},
 }
 
 
