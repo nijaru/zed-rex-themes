@@ -31,4 +31,4 @@ By default this reads `themes.json` from the installed Rex.app. Pass a path to u
 python3 generate.py /path/to/themes.json
 ```
 
-The generator maps Rex's semantic tokens and ANSI palette onto Zed's theme style fields (UI surfaces, syntax captures, terminal ANSI colors), blending translucent tokens over opaque backgrounds since Zed theme colors are opaque.
+UI surfaces and terminal colors come straight from Rex's semantic tokens and ANSI palette. Syntax colors are chosen per theme: each role keeps its hue family (keyword purple, string green, number amber, function blue, type teal), but the exact color is picked from the theme's palette plus light/dark variants to maximize separation and WCAG contrast, since fixed ANSI indices collide badly in muted or grayscale palettes.

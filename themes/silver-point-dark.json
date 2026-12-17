@@ -121,7 +121,7 @@
             "color": "#b4b4b4"
           },
           "boolean": {
-            "color": "#b4b4b4"
+            "color": "#f4f4f4"
           },
           "comment": {
             "color": "#6c6c6c"
@@ -130,25 +130,25 @@
             "color": "#6c6c6c"
           },
           "constant": {
-            "color": "#b4b4b4"
+            "color": "#f4f4f4"
           },
           "constant.builtin": {
-            "color": "#b4b4b4"
+            "color": "#f4f4f4"
           },
           "constructor": {
-            "color": "#707070"
+            "color": "#898989"
           },
           "embedded": {
             "color": "#898989"
           },
           "function": {
-            "color": "#707070"
+            "color": "#898989"
           },
           "function.builtin": {
-            "color": "#707070"
+            "color": "#e1e1e1"
           },
           "function.call": {
-            "color": "#707070"
+            "color": "#898989"
           },
           "function.macro": {
             "color": "#b4b4b4"
@@ -169,10 +169,10 @@
             "color": "#898989"
           },
           "namespace": {
-            "color": "#707070"
+            "color": "#e1e1e1"
           },
           "number": {
-            "color": "#b4b4b4"
+            "color": "#f4f4f4"
           },
           "operator": {
             "color": "#898989"
@@ -196,16 +196,16 @@
             "color": "#898989"
           },
           "string": {
-            "color": "#707070"
+            "color": "#666666"
           },
           "string.escape": {
-            "color": "#707070"
+            "color": "#e1e1e1"
           },
           "string.regex": {
-            "color": "#707070"
+            "color": "#666666"
           },
           "string.special": {
-            "color": "#707070"
+            "color": "#666666"
           },
           "symbol": {
             "color": "#898989"
@@ -214,10 +214,10 @@
             "color": "#b4b4b4"
           },
           "type": {
-            "color": "#707070"
+            "color": "#e1e1e1"
           },
           "type.builtin": {
-            "color": "#707070"
+            "color": "#e1e1e1"
           },
           "variable": {
             "color": "#b4b4b4"

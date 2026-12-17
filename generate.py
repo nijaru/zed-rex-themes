@@ -7,6 +7,7 @@ Zed theme JSON per Rex theme into themes/, plus an extension.toml manifest.
 Usage: python3 generate.py [path/to/themes.json]
 """
 
+import colorsys
 import json
 import re
 import sys
@@ -44,6 +45,38 @@ def parse_color(value: str):
 def to_hex(rgb) -> str:
     r, g, b, _ = rgb
     return f"#{r:02x}{g:02x}{b:02x}"
+
+
+def hex_to_rgb(h: str):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def rgb_to_hex(rgb) -> str:
+    return "#%02x%02x%02x" % tuple(max(0, min(255, round(x))) for x in rgb)
+
+
+def mix(h1: str, h2: str, t: float) -> str:
+    return rgb_to_hex(tuple(a + t * (b - a) for a, b in zip(hex_to_rgb(h1), hex_to_rgb(h2))))
+
+
+def rgb_dist(h1: str, h2: str) -> float:
+    a, b = hex_to_rgb(h1), hex_to_rgb(h2)
+    return (sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5) / 255
+
+
+def wcag_contrast(h1: str, h2: str) -> float:
+    def lum(h):
+        def ch(c):
+            c /= 255
+            return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+        r, g, b = map(ch, hex_to_rgb(h))
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    l1, l2 = lum(h1), lum(h2)
+    if l1 < l2:
+        l1, l2 = l2, l1
+    return (l1 + 0.05) / (l2 + 0.05)
+
 
 
 def blend(fg, bg_hex: str) -> str:
@@ -97,44 +130,87 @@ def build_theme(rex: dict) -> dict:
     ansi = src["ansi"]  # sRGB hex, 0-15
     purple = ansi[5]
 
-    # Balanced mapping: keywords, strings, numbers, functions, and types get
-    # hue; tags, properties, and variables stay text-colored so the theme's
-    # UI and accent still dominate.
+    # Per-theme syntax selection: each role keeps its hue family (keyword
+    # purple, string green, number amber, function blue, type teal), but the
+    # exact color is chosen from the theme's palette plus light/dark variants
+    # to maximize separation and contrast — fixed ANSI indices collide badly
+    # in muted or grayscale palettes.
+    fg_hex = src["foreground"]
+    pool = list(ansi) + [accent, danger, success, warning, info]
+    variants = list(dict.fromkeys(
+        pool
+        + [mix(x, fg_hex, 0.3) for x in pool]
+        + [mix(x, bg, 0.3) for x in pool]
+    ))
+    # Hard readability gate: syntax colors must contrast with the editor
+    # background; only fall back to the full pool if nothing qualifies.
+    readable = [v for v in variants if wcag_contrast(v, pane) >= 3.0] or variants
+
+    def role_score(cand: str, target_hue: float, chosen_colors) -> float:
+        h, s, _ = colorsys.rgb_to_hsv(*(v / 255 for v in hex_to_rgb(cand)))
+        hue_pen = min(abs((h * 360 - target_hue + 180) % 360 - 180) / 60.0, 3.0)
+        if s < 0.12:  # near-gray: hue can't help, only lightness can
+            hue_pen = 2.5
+        sep = min((rgb_dist(cand, c) for c in chosen_colors), default=1.0)
+        contrast_pen = max(0.0, 3.0 - wcag_contrast(cand, pane)) / 3.0
+        return sep - 0.6 * hue_pen - 0.8 * contrast_pen
+
+    targets = {"keyword": 285, "string": 130, "number": 45, "function": 210, "type": 175}
+    chosen = {}
+    for role, target_hue in targets.items():
+        chosen[role] = max(
+            readable,
+            key=lambda cand: role_score(cand, target_hue, chosen.values()),
+        )
+    # Coordinate ascent: re-optimize each role against the others' final picks;
+    # greedy order alone leaves close pairs in tight or grayscale palettes.
+    for _ in range(4):
+        improved = False
+        for role in targets:
+            others = [c for r, c in chosen.items() if r != role]
+            best = max(readable, key=lambda cand: role_score(cand, targets[role], others))
+            if best != chosen[role]:
+                chosen[role] = best
+                improved = True
+        if not improved:
+            break
+    kw, st, num, fn, ty = (chosen[r] for r in ("keyword", "string", "number", "function", "type"))
+
     syntax = {
         "attribute": {"color": text},
-        "boolean": {"color": ansi[3]},
+        "boolean": {"color": num},
         "comment": {"color": text_tertiary},
         "comment.doc": {"color": text_tertiary},
-        "constant": {"color": ansi[3]},
-        "constant.builtin": {"color": ansi[3]},
-        "constructor": {"color": ansi[4]},
+        "constant": {"color": num},
+        "constant.builtin": {"color": num},
+        "constructor": {"color": fn},
         "embedded": {"color": text_secondary},
-        "function": {"color": ansi[4]},
-        "function.builtin": {"color": ansi[6]},
-        "function.call": {"color": ansi[4]},
-        "function.macro": {"color": purple},
-        "keyword": {"color": purple},
-        "keyword.coroutine": {"color": purple},
+        "function": {"color": fn},
+        "function.builtin": {"color": ty},
+        "function.call": {"color": fn},
+        "function.macro": {"color": kw},
+        "keyword": {"color": kw},
+        "keyword.coroutine": {"color": kw},
         "label": {"color": text_secondary},
         "link_text": {"color": accent},
         "link_uri": {"color": accent},
-        "namespace": {"color": ansi[6]},
-        "number": {"color": ansi[3]},
+        "namespace": {"color": ty},
+        "number": {"color": num},
         "operator": {"color": text_secondary},
-        "preproc": {"color": purple},
+        "preproc": {"color": kw},
         "property": {"color": text},
         "punctuation": {"color": text_secondary},
         "punctuation.bracket": {"color": text},
         "punctuation.delimiter": {"color": text_tertiary},
         "punctuation.special": {"color": text_secondary},
-        "string": {"color": ansi[2]},
-        "string.escape": {"color": ansi[6]},
-        "string.regex": {"color": ansi[2]},
-        "string.special": {"color": ansi[2]},
+        "string": {"color": st},
+        "string.escape": {"color": ty},
+        "string.regex": {"color": st},
+        "string.special": {"color": st},
         "symbol": {"color": text_secondary},
         "tag": {"color": text},
-        "type": {"color": ansi[6]},
-        "type.builtin": {"color": ansi[6]},
+        "type": {"color": ty},
+        "type.builtin": {"color": ty},
         "variable": {"color": text},
         "variable.builtin": {"color": text},
         "variable.member": {"color": text},

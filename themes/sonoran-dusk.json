@@ -136,19 +136,19 @@
             "color": "#e0a45c"
           },
           "constructor": {
-            "color": "#8598b0"
+            "color": "#a0b2c8"
           },
           "embedded": {
             "color": "#938a7e"
           },
           "function": {
-            "color": "#8598b0"
+            "color": "#a0b2c8"
           },
           "function.builtin": {
             "color": "#92b39c"
           },
           "function.call": {
-            "color": "#8598b0"
+            "color": "#a0b2c8"
           },
           "function.macro": {
             "color": "#bd8aa2"
@@ -196,16 +196,16 @@
             "color": "#938a7e"
           },
           "string": {
-            "color": "#a0b06a"
+            "color": "#6d8373"
           },
           "string.escape": {
             "color": "#92b39c"
           },
           "string.regex": {
-            "color": "#a0b06a"
+            "color": "#6d8373"
           },
           "string.special": {
-            "color": "#a0b06a"
+            "color": "#6d8373"
           },
           "symbol": {
             "color": "#938a7e"
