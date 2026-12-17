@@ -118,10 +118,10 @@
         "link_text.hover": "#898989",
         "syntax": {
           "attribute": {
-            "color": "#707070"
+            "color": "#b4b4b4"
           },
           "boolean": {
-            "color": "#707070"
+            "color": "#b4b4b4"
           },
           "comment": {
             "color": "#6c6c6c"
@@ -130,10 +130,10 @@
             "color": "#6c6c6c"
           },
           "constant": {
-            "color": "#707070"
+            "color": "#b4b4b4"
           },
           "constant.builtin": {
-            "color": "#707070"
+            "color": "#b4b4b4"
           },
           "constructor": {
             "color": "#b4b4b4"
@@ -154,31 +154,31 @@
             "color": "#b4b4b4"
           },
           "keyword": {
-            "color": "#707070"
+            "color": "#b4b4b4"
           },
           "keyword.coroutine": {
-            "color": "#707070"
+            "color": "#b4b4b4"
           },
           "label": {
             "color": "#b4b4b4"
           },
           "link_text": {
-            "color": "#b4b4b4"
+            "color": "#898989"
           },
           "link_uri": {
-            "color": "#b4b4b4"
+            "color": "#898989"
           },
           "namespace": {
-            "color": "#707070"
+            "color": "#b4b4b4"
           },
           "number": {
-            "color": "#707070"
+            "color": "#b4b4b4"
           },
           "operator": {
             "color": "#898989"
           },
           "preproc": {
-            "color": "#707070"
+            "color": "#b4b4b4"
           },
           "property": {
             "color": "#b4b4b4"
@@ -193,31 +193,31 @@
             "color": "#6c6c6c"
           },
           "punctuation.special": {
-            "color": "#b4b4b4"
+            "color": "#898989"
           },
           "string": {
-            "color": "#b4b4b4"
-          },
-          "string.escape": {
             "color": "#707070"
           },
+          "string.escape": {
+            "color": "#898989"
+          },
           "string.regex": {
-            "color": "#b4b4b4"
+            "color": "#707070"
           },
           "string.special": {
-            "color": "#b4b4b4"
+            "color": "#707070"
           },
           "symbol": {
             "color": "#b4b4b4"
           },
           "tag": {
-            "color": "#707070"
+            "color": "#b4b4b4"
           },
           "type": {
-            "color": "#707070"
+            "color": "#b4b4b4"
           },
           "type.builtin": {
-            "color": "#707070"
+            "color": "#b4b4b4"
           },
           "variable": {
             "color": "#b4b4b4"

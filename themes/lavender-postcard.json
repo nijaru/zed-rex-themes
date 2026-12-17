@@ -118,10 +118,10 @@
         "link_text.hover": "#7758bb",
         "syntax": {
           "attribute": {
-            "color": "#4a6fc0"
+            "color": "#40374f"
           },
           "boolean": {
-            "color": "#4a8f56"
+            "color": "#a67e28"
           },
           "comment": {
             "color": "#8b8597"
@@ -130,58 +130,58 @@
             "color": "#8b8597"
           },
           "constant": {
-            "color": "#4a8f56"
+            "color": "#a67e28"
           },
           "constant.builtin": {
-            "color": "#4a8f56"
+            "color": "#a67e28"
           },
           "constructor": {
-            "color": "#a67e28"
+            "color": "#40374f"
           },
           "embedded": {
             "color": "#6f677c"
           },
           "function": {
-            "color": "#a67e28"
+            "color": "#40374f"
           },
           "function.builtin": {
-            "color": "#8557b8"
+            "color": "#40374f"
           },
           "function.call": {
-            "color": "#a67e28"
+            "color": "#40374f"
           },
           "function.macro": {
-            "color": "#8557b8"
+            "color": "#40374f"
           },
           "keyword": {
-            "color": "#4a6fc0"
+            "color": "#8557b8"
           },
           "keyword.coroutine": {
-            "color": "#4a6fc0"
+            "color": "#8557b8"
           },
           "label": {
-            "color": "#5d84d6"
+            "color": "#40374f"
           },
           "link_text": {
-            "color": "#5d84d6"
+            "color": "#7758bb"
           },
           "link_uri": {
-            "color": "#5d84d6"
+            "color": "#7758bb"
           },
           "namespace": {
-            "color": "#3e8496"
+            "color": "#40374f"
           },
           "number": {
-            "color": "#4a8f56"
+            "color": "#a67e28"
           },
           "operator": {
             "color": "#6f677c"
           },
           "preproc": {
-            "color": "#4a6fc0"
+            "color": "#8557b8"
           },
           "property": {
-            "color": "#5d84d6"
+            "color": "#40374f"
           },
           "punctuation": {
             "color": "#6f677c"
@@ -193,40 +193,40 @@
             "color": "#8b8597"
           },
           "punctuation.special": {
-            "color": "#8557b8"
+            "color": "#6f677c"
           },
           "string": {
-            "color": "#c04e56"
+            "color": "#4a8f56"
           },
           "string.escape": {
-            "color": "#3e8496"
+            "color": "#6f677c"
           },
           "string.regex": {
-            "color": "#c04e56"
+            "color": "#4a8f56"
           },
           "string.special": {
-            "color": "#c04e56"
+            "color": "#4a8f56"
           },
           "symbol": {
-            "color": "#8557b8"
+            "color": "#40374f"
           },
           "tag": {
-            "color": "#4a6fc0"
+            "color": "#40374f"
           },
           "type": {
-            "color": "#3e8496"
+            "color": "#40374f"
           },
           "type.builtin": {
-            "color": "#3e8496"
+            "color": "#40374f"
           },
           "variable": {
             "color": "#40374f"
           },
           "variable.builtin": {
-            "color": "#5d84d6"
+            "color": "#40374f"
           },
           "variable.member": {
-            "color": "#5d84d6"
+            "color": "#40374f"
           },
           "variable.parameter": {
             "color": "#40374f"
